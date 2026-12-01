@@ -1,10 +1,13 @@
+<script lang="ts">
+export const statusListStateKeys = ['neutral', 'ok', 'warn', 'error', 'info'] as const
+export type StatusListState = (typeof statusListStateKeys)[number]
+</script>
+
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { CircleCheckBig, CircleX, Info, TriangleAlert } from 'lucide-vue-next'
 import { computed } from 'vue'
 import { cn } from '#/lib/utils'
-
-export type StatusListState = 'ok' | 'warn' | 'error' | 'info' | 'neutral'
 
 export interface StatusListItem {
   label: string
@@ -28,11 +31,11 @@ const props = withDefaults(defineProps<{
 
 function statusVisual(status?: string) {
   switch (status) {
-    case 'ok': return { icon: CircleCheckBig, color: 'var(--accent-green)' }
-    case 'warn': return { icon: TriangleAlert, color: 'var(--accent-orange)' }
-    case 'error': return { icon: CircleX, color: 'var(--accent-red)' }
-    case 'info': return { icon: Info, color: 'var(--accent-blue)' }
-    default: return { icon: null, color: 'var(--foreground)' }
+    case 'ok': return { icon: CircleCheckBig, color: 'var(--accent-green)', srLabel: 'OK' }
+    case 'warn': return { icon: TriangleAlert, color: 'var(--accent-orange)', srLabel: 'Warning' }
+    case 'error': return { icon: CircleX, color: 'var(--accent-red)', srLabel: 'Error' }
+    case 'info': return { icon: Info, color: 'var(--accent-blue)', srLabel: 'Info' }
+    default: return { icon: null, color: 'var(--foreground)', srLabel: '' }
   }
 }
 
@@ -60,7 +63,7 @@ const rows = computed(() =>
     :class="cn('w-full space-y-2.5', props.class)"
   >
     <div v-if="title || subtitle" class="space-y-0.5">
-      <h4 v-if="title" class="text-control font-medium leading-snug text-foreground">
+      <h4 v-if="title" class="text-control font-semibold leading-snug text-foreground">
         {{ title }}
       </h4>
       <p v-if="subtitle" class="text-body text-muted-foreground">
@@ -87,7 +90,7 @@ const rows = computed(() =>
           />
           <div class="min-w-0">
             <div class="text-control font-medium leading-snug text-foreground">
-              {{ row.label }}
+              <span v-if="row.visual.srLabel" class="sr-only">{{ row.visual.srLabel }}: </span>{{ row.label }}
             </div>
             <div v-if="row.sub" class="text-caption text-muted-foreground">
               {{ row.sub }}

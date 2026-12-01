@@ -1,4 +1,5 @@
-export type DataTone = 'neutral' | 'blue' | 'emerald' | 'teal' | 'amber' | 'violet' | 'rose'
+export const dataToneKeys = ['neutral', 'blue', 'emerald', 'teal', 'amber', 'violet', 'rose'] as const
+export type DataTone = (typeof dataToneKeys)[number]
 
 export interface DataTonePalette {
   solid: string

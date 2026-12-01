@@ -76,7 +76,7 @@ const activeHover = computed(() =>
     :class="cn('w-full space-y-3', props.class)"
   >
     <div v-if="title || subtitle" class="space-y-0.5">
-      <h4 v-if="title" class="text-control font-medium leading-snug text-foreground">
+      <h4 v-if="title" class="text-control font-semibold leading-snug text-foreground">
         {{ title }}
       </h4>
       <p v-if="subtitle" class="text-body text-muted-foreground">
@@ -92,9 +92,9 @@ const activeHover = computed(() =>
         v-for="item in positiveSegments"
         :key="item.idx"
         data-slot="segmented-bar-segment"
+        :data-dimmed="activeHover !== null && activeHover !== item.idx ? '' : undefined"
         :title="`${item.label}: ${item.readout}`"
-        class="h-full min-w-1 transition-opacity duration-150"
-        :class="activeHover !== null && activeHover !== item.idx ? 'opacity-40' : ''"
+        class="h-full min-w-1"
         :style="{
           width: `${Math.min(100, (item.value / denom) * 100)}%`,
           backgroundColor: item.palette.solid,
@@ -109,8 +109,8 @@ const activeHover = computed(() =>
         v-for="item in parsed"
         :key="item.idx"
         data-slot="segmented-bar-row"
-        class="flex items-center justify-between gap-3 text-body transition-opacity duration-150"
-        :class="activeHover !== null && activeHover !== item.idx ? 'opacity-40' : ''"
+        :data-dimmed="activeHover !== null && activeHover !== item.idx ? '' : undefined"
+        class="flex items-center justify-between gap-3 text-body"
         @mouseenter="hoveredIdx = item.value > 0 ? item.idx : null"
         @mouseleave="hoveredIdx = null"
       >

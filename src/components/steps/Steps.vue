@@ -1,11 +1,14 @@
+<script lang="ts">
+export const stepStatusKeys = ['done', 'current', 'upcoming', 'warn'] as const
+export type StepStatus = (typeof stepStatusKeys)[number]
+</script>
+
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { Check, TriangleAlert } from 'lucide-vue-next'
 import { computed } from 'vue'
 import { Badge } from '#/components/badge'
 import { cn } from '#/lib/utils'
-
-export type StepStatus = 'done' | 'current' | 'upcoming' | 'warn'
 
 export interface StepItem {
   title: string
@@ -55,7 +58,7 @@ const steps = computed(() =>
     :class="cn('w-full space-y-3', props.class)"
   >
     <div v-if="title || subtitle" class="space-y-0.5">
-      <h4 v-if="title" class="text-control font-medium leading-snug text-foreground">
+      <h4 v-if="title" class="text-control font-semibold leading-snug text-foreground">
         {{ title }}
       </h4>
       <p v-if="subtitle" class="text-body text-muted-foreground">

@@ -1,3 +1,8 @@
+<script lang="ts">
+export const barListSortKeys = ['none', 'desc', 'asc'] as const
+export type BarListSort = (typeof barListSortKeys)[number]
+</script>
+
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { computed } from 'vue'
@@ -32,7 +37,7 @@ const props = withDefaults(defineProps<{
   series?: BarListSeries[]
   max?: number
   unit?: string
-  sort?: 'none' | 'desc' | 'asc'
+  sort?: BarListSort
   footnote?: string
   class?: HTMLAttributes['class']
 }>(), {
@@ -123,7 +128,7 @@ function barReadout(row: (typeof rows.value)[number], val: number, sIdx: number)
     :class="cn('w-full space-y-3', props.class)"
   >
     <div v-if="title || subtitle" class="space-y-0.5">
-      <h4 v-if="title" class="text-control font-medium leading-snug text-foreground">
+      <h4 v-if="title" class="text-control font-semibold leading-snug text-foreground">
         {{ title }}
       </h4>
       <p v-if="subtitle" class="text-body text-muted-foreground">
@@ -150,37 +155,36 @@ function barReadout(row: (typeof rows.value)[number], val: number, sIdx: number)
       </span>
     </div>
 
-    <div class="space-y-3">
-      <div v-for="(row, rowIdx) in rows" :key="`${row.label}-${rowIdx}`" class="space-y-1.5">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <!-- Shared 2-column grid reserves one common readout column (`max-content`)
+         across every row and series so all bars share an identical plotting width. -->
+    <div class="grid grid-cols-[minmax(0,1fr)_max-content] items-center gap-x-4">
+      <template v-for="(row, rowIdx) in rows" :key="`${row.label}-${rowIdx}`">
+        <div
+          class="col-span-2 flex flex-wrap items-baseline justify-between gap-2"
+          :class="rowIdx > 0 ? 'mt-3' : ''"
+        >
           <span class="text-control font-medium leading-snug text-foreground">{{ row.label }}</span>
           <span v-if="row.sub" class="text-caption text-muted-foreground">{{ row.sub }}</span>
         </div>
 
-        <div class="space-y-1.5">
-          <div
-            v-for="(val, sIdx) in row.values"
-            :key="sIdx"
-            class="flex items-center justify-between gap-4"
-          >
-            <div class="flex min-w-0 flex-1 items-center">
-              <div
-                data-slot="bar-list-bar"
-                :title="row.isMulti && seriesMeta[sIdx] ? `${seriesMeta[sIdx]!.name}: ${barReadout(row, val, sIdx)}` : barReadout(row, val, sIdx)"
-                class="h-3.5 rounded-sm transition-[width] duration-200"
-                :class="val > 0 ? 'min-w-1.5' : 'w-0.5 opacity-40'"
-                :style="{
-                  ...(val > 0 ? { width: `${Math.min(100, (Math.max(0, val) / resolvedMax) * 100)}%` } : {}),
-                  backgroundColor: barColor(row.tone, row.isMulti, sIdx),
-                }"
-              />
-            </div>
-            <span class="shrink-0 text-body font-medium tabular-nums text-foreground">
-              {{ barReadout(row, val, sIdx) }}
-            </span>
+        <template v-for="(val, sIdx) in row.values" :key="`${rowIdx}-${sIdx}`">
+          <div class="mt-1.5 flex min-w-0 items-center">
+            <div
+              data-slot="bar-list-bar"
+              :title="row.isMulti && seriesMeta[sIdx] ? `${seriesMeta[sIdx]!.name}: ${barReadout(row, val, sIdx)}` : barReadout(row, val, sIdx)"
+              class="h-3.5 rounded-sm transition-[width] duration-200"
+              :class="val > 0 ? 'min-w-1.5' : 'w-0.5 opacity-40'"
+              :style="{
+                ...(val > 0 ? { width: `${Math.min(100, (Math.max(0, val) / resolvedMax) * 100)}%` } : {}),
+                backgroundColor: barColor(row.tone, row.isMulti, sIdx),
+              }"
+            />
           </div>
-        </div>
-      </div>
+          <span class="mt-1.5 text-right text-body font-medium tabular-nums text-foreground">
+            {{ barReadout(row, val, sIdx) }}
+          </span>
+        </template>
+      </template>
     </div>
 
     <p v-if="footnote" class="text-caption text-muted-foreground">
