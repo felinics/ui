@@ -75,11 +75,20 @@ const activeHover = computed(() =>
     data-slot="segmented-bar"
     :class="cn('w-full space-y-3', props.class)"
   >
-    <div v-if="title || subtitle" class="space-y-0.5">
-      <h4 v-if="title" class="text-control font-semibold leading-snug text-foreground">
+    <div
+      v-if="title || subtitle"
+      class="space-y-0.5"
+    >
+      <h4
+        v-if="title"
+        class="text-control font-semibold leading-snug text-foreground"
+      >
         {{ title }}
       </h4>
-      <p v-if="subtitle" class="text-body text-muted-foreground">
+      <p
+        v-if="subtitle"
+        class="text-body text-muted-foreground"
+      >
         {{ subtitle }}
       </p>
     </div>
@@ -123,7 +132,10 @@ const activeHover = computed(() =>
           <span class="truncate text-foreground">{{ item.label }}</span>
         </div>
         <div class="flex shrink-0 items-baseline gap-2.5 tabular-nums">
-          <span v-if="displayPercent" class="text-caption text-muted-foreground">
+          <span
+            v-if="displayPercent"
+            class="text-caption text-muted-foreground"
+          >
             {{ denom > 0 ? Math.round((item.value / denom) * 100) : 0 }}%
           </span>
           <span class="font-medium text-foreground">{{ item.readout }}</span>
@@ -131,7 +143,10 @@ const activeHover = computed(() =>
       </div>
     </div>
 
-    <p v-if="footnote" class="text-caption text-muted-foreground">
+    <p
+      v-if="footnote"
+      class="text-caption text-muted-foreground"
+    >
       {{ footnote }}
     </p>
   </div>

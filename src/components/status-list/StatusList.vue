@@ -62,11 +62,20 @@ const rows = computed(() =>
     data-slot="status-list"
     :class="cn('w-full space-y-2.5', props.class)"
   >
-    <div v-if="title || subtitle" class="space-y-0.5">
-      <h4 v-if="title" class="text-control font-semibold leading-snug text-foreground">
+    <div
+      v-if="title || subtitle"
+      class="space-y-0.5"
+    >
+      <h4
+        v-if="title"
+        class="text-control font-semibold leading-snug text-foreground"
+      >
         {{ title }}
       </h4>
-      <p v-if="subtitle" class="text-body text-muted-foreground">
+      <p
+        v-if="subtitle"
+        class="text-body text-muted-foreground"
+      >
         {{ subtitle }}
       </p>
     </div>
@@ -90,16 +99,25 @@ const rows = computed(() =>
           />
           <div class="min-w-0">
             <div class="text-control font-medium leading-snug text-foreground">
-              <span v-if="row.visual.srLabel" class="sr-only">{{ row.visual.srLabel }}: </span>{{ row.label }}
+              <span
+                v-if="row.visual.srLabel"
+                class="sr-only"
+              >{{ row.visual.srLabel }}: </span>{{ row.label }}
             </div>
-            <div v-if="row.sub" class="text-caption text-muted-foreground">
+            <div
+              v-if="row.sub"
+              class="text-caption text-muted-foreground"
+            >
               {{ row.sub }}
             </div>
           </div>
         </div>
 
         <div class="flex shrink-0 items-baseline gap-2.5 tabular-nums">
-          <span v-if="row.meta" class="text-caption text-muted-foreground">
+          <span
+            v-if="row.meta"
+            class="text-caption text-muted-foreground"
+          >
             {{ row.meta }}
           </span>
           <span
@@ -112,7 +130,10 @@ const rows = computed(() =>
       </div>
     </div>
 
-    <p v-if="footnote" class="text-caption text-muted-foreground">
+    <p
+      v-if="footnote"
+      class="text-caption text-muted-foreground"
+    >
       {{ footnote }}
     </p>
   </div>

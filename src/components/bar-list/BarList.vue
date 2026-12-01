@@ -127,11 +127,20 @@ function barReadout(row: (typeof rows.value)[number], val: number, sIdx: number)
     data-slot="bar-list"
     :class="cn('w-full space-y-3', props.class)"
   >
-    <div v-if="title || subtitle" class="space-y-0.5">
-      <h4 v-if="title" class="text-control font-semibold leading-snug text-foreground">
+    <div
+      v-if="title || subtitle"
+      class="space-y-0.5"
+    >
+      <h4
+        v-if="title"
+        class="text-control font-semibold leading-snug text-foreground"
+      >
         {{ title }}
       </h4>
-      <p v-if="subtitle" class="text-body text-muted-foreground">
+      <p
+        v-if="subtitle"
+        class="text-body text-muted-foreground"
+      >
         {{ subtitle }}
       </p>
     </div>
@@ -158,16 +167,25 @@ function barReadout(row: (typeof rows.value)[number], val: number, sIdx: number)
     <!-- Shared 2-column grid reserves one common readout column (`max-content`)
          across every row and series so all bars share an identical plotting width. -->
     <div class="grid grid-cols-[minmax(0,1fr)_max-content] items-center gap-x-4">
-      <template v-for="(row, rowIdx) in rows" :key="`${row.label}-${rowIdx}`">
+      <template
+        v-for="(row, rowIdx) in rows"
+        :key="`${row.label}-${rowIdx}`"
+      >
         <div
           class="col-span-2 flex flex-wrap items-baseline justify-between gap-2"
           :class="rowIdx > 0 ? 'mt-3' : ''"
         >
           <span class="text-control font-medium leading-snug text-foreground">{{ row.label }}</span>
-          <span v-if="row.sub" class="text-caption text-muted-foreground">{{ row.sub }}</span>
+          <span
+            v-if="row.sub"
+            class="text-caption text-muted-foreground"
+          >{{ row.sub }}</span>
         </div>
 
-        <template v-for="(val, sIdx) in row.values" :key="`${rowIdx}-${sIdx}`">
+        <template
+          v-for="(val, sIdx) in row.values"
+          :key="`${rowIdx}-${sIdx}`"
+        >
           <div class="mt-1.5 flex min-w-0 items-center">
             <div
               data-slot="bar-list-bar"
@@ -187,7 +205,10 @@ function barReadout(row: (typeof rows.value)[number], val: number, sIdx: number)
       </template>
     </div>
 
-    <p v-if="footnote" class="text-caption text-muted-foreground">
+    <p
+      v-if="footnote"
+      class="text-caption text-muted-foreground"
+    >
       {{ footnote }}
     </p>
   </div>

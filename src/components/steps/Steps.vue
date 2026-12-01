@@ -57,11 +57,20 @@ const steps = computed(() =>
     data-slot="steps"
     :class="cn('w-full space-y-3', props.class)"
   >
-    <div v-if="title || subtitle" class="space-y-0.5">
-      <h4 v-if="title" class="text-control font-semibold leading-snug text-foreground">
+    <div
+      v-if="title || subtitle"
+      class="space-y-0.5"
+    >
+      <h4
+        v-if="title"
+        class="text-control font-semibold leading-snug text-foreground"
+      >
         {{ title }}
       </h4>
-      <p v-if="subtitle" class="text-body text-muted-foreground">
+      <p
+        v-if="subtitle"
+        class="text-body text-muted-foreground"
+      >
         {{ subtitle }}
       </p>
     </div>
@@ -80,8 +89,16 @@ const steps = computed(() =>
             :class="step.status === 'upcoming' ? 'border border-border-soft bg-muted text-muted-foreground' : ''"
             :style="step.markerStyle"
           >
-            <Check v-if="step.status === 'done'" aria-hidden="true" class="size-3.5" />
-            <TriangleAlert v-else-if="step.status === 'warn'" aria-hidden="true" class="size-3.5" />
+            <Check
+              v-if="step.status === 'done'"
+              aria-hidden="true"
+              class="size-3.5"
+            />
+            <TriangleAlert
+              v-else-if="step.status === 'warn'"
+              aria-hidden="true"
+              class="size-3.5"
+            />
             <template v-else>{{ idx + 1 }}</template>
           </span>
           <span
@@ -91,14 +108,23 @@ const steps = computed(() =>
           />
         </div>
 
-        <div class="min-w-0 flex-1" :class="idx === steps.length - 1 ? 'pb-0' : 'pb-4'">
+        <div
+          class="min-w-0 flex-1"
+          :class="idx === steps.length - 1 ? 'pb-0' : 'pb-4'"
+        >
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-control font-medium leading-snug text-foreground">{{ step.title }}</span>
-            <Badge v-if="step.badge" variant="secondary">
+            <Badge
+              v-if="step.badge"
+              variant="secondary"
+            >
               {{ step.badge }}
             </Badge>
           </div>
-          <p v-if="step.description" class="mt-1 text-body leading-relaxed text-muted-foreground">
+          <p
+            v-if="step.description"
+            class="mt-1 text-body leading-relaxed text-muted-foreground"
+          >
             {{ step.description }}
           </p>
         </div>

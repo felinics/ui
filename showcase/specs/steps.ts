@@ -23,6 +23,6 @@ export const stepsSpec: ComponentSpec = {
         { title: 'Switch read traffic', badge: '5 min', status: 'upcoming', description: 'Retain previous table read-only for 24h rollback.' },
       ],
     }),
-  usage: `Use Steps to communicate ordered stages and their current state. Keep descriptions to one concise sentence per step.`,
-  usageZh: `用 Steps 呈现有先后顺序的阶段及其当前状态。每步说明保持在一句简短正文以内。`,
+  usage: 'Use Steps to communicate ordered stages and their current state. Keep descriptions to one concise sentence per step.',
+  usageZh: '用 Steps 呈现有先后顺序的阶段及其当前状态。每步说明保持在一句简短正文以内。',
 }
