@@ -111,6 +111,14 @@ description: 在编写或修改任何设置页、Bot 详情页 Tab、弹窗/气�
 
 - **`MetricReadout` `[稳定]`**
   - 单个统计数值块：上方小字标签 + 下方等宽数字（`tabular-nums`）或状态点。Props：`label`、`value`、`sub`、`framed`（默认 `true` 带边框白卡，在已有表面上裸放时设 `false`）、`status: 'ok' | 'warn' | 'error'`；插槽：`#value`（自定义相对时间或等宽文本）。网格列数由调用方外层容器控制。
+- **`BarList` `[稳定]`**
+  - 单序列排行或多序列分组横向比例对比条（无全宽灰底轨道，与 `Progress` 单指标进度槽区分）：顶部可选圆点图例（`series`），左侧为 `h-3.5 rounded-sm` 比例条，右侧为自动对齐小数位的等宽数值与单位（`tabular-nums`）。
+- **`SegmentedBar` `[稳定]`**
+  - 部分占整体的多段构成占比条（`h-3.5 rounded-sm`）：上方分段色条与下方圆点明细行共享悬停联动弱化（`opacity-40`），自动计算百分比与数值读数。
+- **`StatusList` `[稳定]`**
+  - 带状态图标（`ok` / `warn` / `error` / `info` / `neutral`）的紧凑检查或键值对齐行：支持 `divided` 细线分隔、左侧副说明 `sub` 与右侧辅助 `meta` + 等宽状态结果。
+- **`Steps` `[稳定]`**
+  - 纵向编号与状态步骤流（`done` / `current` / `warn` / `upcoming`）：左侧状态圆标与连接细线，右侧步骤标题、可选 `Badge` 与说明文案。
 - **`PersonaTile` `[稳定]`**
   - 垂直居中的实体/新增磁贴卡片（`w-52 flex-col items-center`，`variant: 'entity' | 'add'`），是水平 `BackendCard` 的纵向对应物。
 - **`CalloutBanner` `[稳定]`**
@@ -164,6 +172,10 @@ description: 在编写或修改任何设置页、Bot 详情页 Tab、弹窗/气�
 | 同页堆叠多组自带边框的网格（如多组卡片） | `SectionGroup` |
 | 标签在上的垂直表单字段（含校验报错） | `FieldStack`（连续多个外包 `FormStack`） |
 | 单个统计数字/状态磁贴 | `MetricReadout`（外层网格由调用方排布） |
+| 横向排行或多序列分组比例对比条 | `BarList`（单值进度用 `Progress`） |
+| 部分占整体的多段占比构成条 | `SegmentedBar` |
+| 带通过/告警/失败图标的检查对齐列表 | `StatusList` |
+| 纵向阶段或操作步骤流 | `Steps` |
 | 垂直居中的角色/新增磁贴 | `PersonaTile` |
 | 警告或错误提示横幅 | `CalloutBanner` |
 | 设备码输入与一键复制跳转面板 | `DeviceCodePanel` |
