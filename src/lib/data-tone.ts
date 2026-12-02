@@ -42,7 +42,12 @@ export function toOptionalPositiveNumber(raw: unknown): number | undefined {
 
 export function formatDataValue(value: number, unit?: string, minFractionDigits = 0): string {
   const safeVal = Number.isFinite(value) ? (Object.is(value, -0) ? 0 : value) : 0
-  const trimmedUnit = unit?.trim()
+  const rawUnit: unknown = unit
+  const trimmedUnit = typeof rawUnit === 'string'
+    ? rawUnit.trim()
+    : (typeof rawUnit === 'number' || typeof rawUnit === 'boolean')
+        ? String(rawUnit).trim()
+        : undefined
   const minDigits = Math.max(0, Math.min(2, Math.trunc(minFractionDigits)))
   const formatted = new Intl.NumberFormat(undefined, {
     minimumFractionDigits: minDigits,
