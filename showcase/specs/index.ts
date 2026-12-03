@@ -2,6 +2,7 @@ import type { ComponentSpec } from '../lib/spec'
 import { accordionSpec } from './accordion'
 import { actionCardSpec } from './action-card'
 import { badgeSpec } from './badge'
+import { barListSpec } from './bar-list'
 import { buttonSpec } from './button'
 import { cardSpec } from './card'
 import { checkboxSpec } from './checkbox'
@@ -15,9 +16,12 @@ import { nativeSelectSpec } from './native-select'
 import { numberFieldSpec } from './number-field'
 import { popoverSpec } from './popover'
 import { segmentedSpec } from './segmented'
+import { segmentedBarSpec } from './segmented-bar'
 import { selectSpec } from './select'
 import { skeletonSpec } from './skeleton'
 import { sonnerSpec } from './sonner'
+import { statusListSpec } from './status-list'
+import { stepsSpec } from './steps'
 import { switchSpec } from './switch'
 import { tabsSpec } from './tabs'
 import { textareaSpec } from './textarea'
@@ -45,6 +49,10 @@ export const componentSpecs: ComponentSpec[] = [
   actionCardSpec,
   badgeSpec,
   cardSpec,
+  barListSpec,
+  segmentedBarSpec,
+  statusListSpec,
+  stepsSpec,
   tabsSpec,
   accordionSpec,
   skeletonSpec,

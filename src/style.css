@@ -2677,4 +2677,21 @@
   [data-settings-list] [data-settings-row][data-divider="false"] {
     border-bottom-width: 0;
   }
+
+  /* SegmentedBar hover dimming: kept in @layer components on data-dimmed so
+     caller utilities can override cleanly without fighting inline utilities. */
+  [data-slot="segmented-bar-segment"],
+  [data-slot="segmented-bar-row"] {
+    transition: opacity 150ms ease;
+  }
+  [data-slot="segmented-bar-segment"][data-dimmed],
+  [data-slot="segmented-bar-row"][data-dimmed] {
+    opacity: 0.4;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="segmented-bar-segment"],
+    [data-slot="segmented-bar-row"] {
+      transition: none;
+    }
+  }
 }
