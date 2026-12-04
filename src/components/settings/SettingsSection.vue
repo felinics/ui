@@ -16,10 +16,10 @@ withDefaults(defineProps<{
 </script>
 
 <template>
-  <section class="space-y-2.5">
+  <section class="space-y-2 md:space-y-2.5">
     <div
       v-if="title || $slots.actions"
-      class="flex min-h-7 items-center justify-between gap-4 px-2"
+      class="flex min-h-6 items-center justify-between gap-4 px-3 md:min-h-7 md:px-2"
     >
       <h2
         v-if="title"
@@ -36,7 +36,7 @@ withDefaults(defineProps<{
          whatever content element sits directly above the footer's hairline. -->
     <div
       data-settings-section-card
-      class="overflow-hidden rounded-menu-shell bg-section-card"
+      class="overflow-hidden rounded-xl bg-section-card md:rounded-menu-shell"
       :class="[surfaceEdgeClass(bordered), $slots.footer && '[&>:nth-last-child(3)]:border-b-0']"
     >
       <slot />

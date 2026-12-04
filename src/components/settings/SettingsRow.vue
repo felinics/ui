@@ -47,8 +47,8 @@ const rootClass = computed(() => {
   }
   if (props.stack === 'sm') {
     return props.align === 'start'
-      ? 'flex-col gap-2 sm:flex-row sm:items-start'
-      : 'flex-col gap-2 sm:flex-row sm:items-center'
+      ? 'flex-col gap-2.5 py-3 sm:flex-row sm:items-start'
+      : 'flex-col gap-2.5 py-3 sm:flex-row sm:items-center'
   }
   return props.align === 'start' ? 'items-start' : 'items-center'
 })
@@ -59,7 +59,7 @@ const rootClass = computed(() => {
 const trailingClass = computed(() => {
   switch (props.stack) {
     case 'always': return 'w-full'
-    case 'sm': return 'sm:ml-4'
+    case 'sm': return 'w-full sm:ml-4 sm:w-auto'
     default: return 'ml-4'
   }
 })
@@ -67,7 +67,7 @@ const trailingClass = computed(() => {
 
 <template>
   <div
-    class="mx-4 flex min-h-[3.75rem] border-border py-3 last:border-b-0"
+    class="mx-4 flex min-h-[3.5rem] border-border py-3 last:border-b-0 md:min-h-[3.75rem]"
     :class="[rootClass, dividerClass]"
   >
     <!-- Leading media: an icon, avatar, channel mark, or a load skeleton that

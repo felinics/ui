@@ -311,10 +311,11 @@
        the trigger inert (unhoverable) — and, on close, the page stays inert for
        the ~75ms close animation AFTER the trigger's [data-state] already flipped,
        so a state-keyed re-enable left a gap where :hover dropped → a white flash.
-       Keeping the trigger ALWAYS pointer-events:auto (a child opts back in under
-       an inert ancestor) removes that gap entirely: the rest of the page stays
-       inert so outside-click still dismisses, but the trigger's fill tracks the
-       pointer continuously through open and close. */
+       Keeping ONLY the currently OPEN trigger pointer-events:auto removes that
+       gap for its own hover without letting OTHER closed triggers on the page
+       pierce body's pointer-events:none lock and open a second Select at once. */
+  }
+  [data-slot="select-trigger"][data-state="open"] {
     pointer-events: auto;
   }
   [data-slot="select-trigger"]:hover {
@@ -992,10 +993,25 @@
   }
   [data-slot="switch-thumb"] {
     background-color: var(--switch-thumb);
+    box-shadow: var(--shadow-thumb);
     /* synced with the track color (110ms) so the toggle reads as one motion.
        NB: Tailwind v4 translate-x-* sets the `translate` property (not
        `transform`), so the transition must target `translate`. */
-    transition: translate 110ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: translate 160ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  @media (max-width: 767px) {
+    [data-slot="segmented"] {
+      padding: 0.1875rem;
+      border-radius: var(--radius-lg);
+    }
+    [data-slot="segmented"] [data-segment-thumb] {
+      border-radius: calc(var(--radius-lg) - 0.1875rem);
+    }
+    [data-slot="segmented"] [data-segment-item] {
+      height: 2.125rem;
+      padding-inline: 0.875rem;
+      border-radius: calc(var(--radius-lg) - 0.1875rem);
+    }
   }
 
   /* ── Radio ───────────────────────────────────────────────────────────────
@@ -1113,6 +1129,22 @@
   --select-viewport-max-height: var(--menu-viewport-max-height);
   --font-sans: "Inter Variable", "Inter", "MiSans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
   --radius: 0.625rem;
+  /* Phone spec: the geometry and motion components take below the md
+     breakpoint (applied in the "Phone form" block at the end of this file).
+     These are the phone's own values, not a rescaled desktop contract. */
+  --phone-card-radius: 1rem;
+  --phone-row-min-height: 3.25rem;
+  --phone-menu-radius: 1rem;
+  /* Between --shadow-dropdown and --shadow-modal, a step under the modal: a
+     phone menu floats over content it does not dim, so it needs more lift than
+     a desktop dropdown, without a modal's weight. Same strong negative spread
+     as the modal, so the drop stays below the panel. */
+  --phone-menu-shadow: 0 6px 14px -10px oklch(0 0 0 / 0.14), 0 18px 40px -16px oklch(0 0 0 / 0.2);
+  --phone-menu-item-min-height: 2.75rem;
+  --phone-menu-item-font-size: 1rem;
+  --phone-menu-enter-duration: 180ms;
+  --phone-menu-enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --phone-switch-duration: 140ms;
   --scheme-hue: 72;
   /* Near-neutral WARM surfaces (hue 63, faint chroma — a gentle warm lean so the
      off-white reads cozy and slightly white-leaning, NOT yellow/red and NOT the
@@ -2646,5 +2678,35 @@
   .menu-viewport > [role="separator"] {
     margin-block: max(0px, calc(var(--menu-frame-spacing) - var(--menu-row-gap)));
     margin-inline: calc(var(--menu-frame-spacing) * 2);
+  }
+}
+
+/* ── Phone form ──────────────────────────────────────────────────────────────
+   Below the md breakpoint, shared components take their geometry and motion
+   from the --phone-* tokens, so every menu surface (Select, DropdownMenu,
+   ContextMenu) is the same surface on a phone.
+   Unlayered on purpose: a component's geometry lives in its utility classes,
+   which no rule inside a cascade layer can override. Only properties a call
+   site never sets belong here (radius, shadow, row size, motion). */
+@media (width < 48rem) {
+  [data-slot="select-content"],
+  [data-slot="dropdown-menu-content"],
+  [data-slot="dropdown-menu-sub-content"],
+  [data-slot="context-menu-content"],
+  [data-slot="context-menu-sub-content"] {
+    border-radius: var(--phone-menu-radius);
+    box-shadow: var(--phone-menu-shadow);
+  }
+  [data-slot="select-content"][data-state="open"],
+  [data-slot="dropdown-menu-content"][data-state="open"],
+  [data-slot="dropdown-menu-sub-content"][data-state="open"],
+  [data-slot="context-menu-content"][data-state="open"],
+  [data-slot="context-menu-sub-content"][data-state="open"] {
+    animation-duration: var(--phone-menu-enter-duration);
+    animation-timing-function: var(--phone-menu-enter-ease);
+  }
+  .menu-item {
+    min-height: var(--phone-menu-item-min-height);
+    font-size: var(--phone-menu-item-font-size);
   }
 }

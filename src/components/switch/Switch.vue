@@ -30,12 +30,12 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
 // off=gray never drifts per call site.
 const trackClass = computed(() => ({
   sm: 'w-8 h-5',
-  default: 'w-9 h-5',
+  default: 'w-12 h-7 md:w-9 md:h-5',
 }[props.size]))
 
 const thumbClass = computed(() => ({
   sm: 'size-4 data-[state=checked]:translate-x-3',
-  default: 'size-4 data-[state=checked]:translate-x-4',
+  default: 'size-6 data-[state=checked]:translate-x-5 md:size-4 md:data-[state=checked]:translate-x-4',
 }[props.size]))
 </script>
 

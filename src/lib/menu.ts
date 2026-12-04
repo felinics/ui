@@ -8,10 +8,15 @@
 // Floating panel chrome and base fade. Cursor-positioned context menus keep this
 // fade; trigger-anchored panels add menuAnchoredMotionClass below.
 // Keyframes own motion, so geometry updates must never inherit a CSS transition.
+// The entry holds its first keyframe until it starts (fill-mode-backwards): the
+// browser starts the animation only once the panel's first frame is ready, and
+// without the fill the panel is in its final state until then. On a phone that
+// wait is long enough to show: the panel was drawn opaque for one frame, dropped
+// to transparent, then faded in.
 export const menuContentClass
   = 'bg-popover text-popover-foreground border border-[color:var(--border-menu)] rounded-menu-shell shadow-[var(--shadow-dropdown)] z-(--z-overlay) overflow-x-hidden overflow-y-auto '
     + 'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 '
-    + 'duration-75 transition-none'
+    + 'data-[state=open]:fill-mode-backwards duration-75 transition-none'
 
 // Shared trigger-anchored motion. Content wrappers supply their Reka transform
 // origin; Presence keeps the closed panel mounted through its exit animation.

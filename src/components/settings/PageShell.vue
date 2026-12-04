@@ -35,7 +35,7 @@ const rootClass = computed(() =>
     // The <md gutter step mirrors SettingsShell/DetailPane (px-4 md:px-6):
     // a phone keeps a 16px margin instead of the desktop 24px, and the
     // airier vertical rhythm only starts where the width can afford it.
-    : `mx-auto ${MAX_W[props.width]} px-4 pt-6 pb-8 md:px-6 md:pt-10 md:pb-12`,
+    : `mx-auto ${MAX_W[props.width]} px-4 pt-4 pb-10 md:px-6 md:pt-10 md:pb-12`,
 )
 </script>
 
@@ -47,6 +47,7 @@ const rootClass = computed(() =>
          owns their H1) would show a blank band. -->
     <PageHeader
       v-if="title || description || $slots.actions"
+      :data-page-header-bare="(!description && !$slots.actions) || undefined"
       :title="title"
       :description="description"
       :level="1"

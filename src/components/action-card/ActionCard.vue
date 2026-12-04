@@ -85,7 +85,7 @@ const props = withDefaults(defineProps<PrimitiveProps & {
     :as="as"
     :as-child="asChild"
     :class="cn(
-      'group/action relative isolate flex w-full min-h-[3rem] items-center gap-3 bg-card px-4 py-3.5 text-left',
+      'group/action relative isolate flex w-full min-h-[3.5rem] items-center gap-3 rounded-xl bg-card px-4 py-3.5 text-left md:min-h-[3rem] md:rounded-menu-shell',
       'cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
       surfaceEdgeClass(bordered),
       props.class,

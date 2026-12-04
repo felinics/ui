@@ -34,7 +34,7 @@ const forwarded = useForwardPropsEmits(delegated, emits)
 
 const sizeClass = computed(() => ({
   sm: 'h-8 text-body',
-  default: 'h-9 text-label',
+  default: 'h-10 text-control md:h-9 md:text-label',
   lg: 'h-10 text-control',
 }[props.size]))
 
@@ -45,7 +45,7 @@ const sizeClass = computed(() => ({
 // keeping one value means every in-field control corner matches.
 const stepClass = computed(() => cn(
   'p-0 rounded-[calc(var(--radius)-5px)] text-muted-foreground hover:text-foreground [&_svg]:size-3.5',
-  { sm: 'size-6', default: 'size-7', lg: 'size-8' }[props.size],
+  { sm: 'size-6', default: 'size-8 md:size-7', lg: 'size-8' }[props.size],
 ))
 </script>
 
@@ -55,7 +55,7 @@ const stepClass = computed(() => cn(
     data-slot="number-field"
     :data-size="props.size"
     :class="cn(
-      'relative inline-flex w-full items-center rounded-md tracking-[0.01em] data-[disabled]:opacity-40',
+      'relative inline-flex w-full items-center rounded-lg tracking-[0.01em] data-[disabled]:opacity-40 md:rounded-md',
       sizeClass,
       props.class,
     )"
