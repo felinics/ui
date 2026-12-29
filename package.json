@@ -1,61 +1,35 @@
 {
-  "name": "@felinic/ui",
-  "version": "0.15.0",
+  "name": "@memohai/ui",
+  "private": true,
+  "version": "1.5.0",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./style.css": "./src/style.css"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "./tokens": "./src/tokens/tokens.css",
+    "./primitives": "./src/primitives/index.ts",
+    "./shells": "./src/shells/index.ts",
+    "./targets": "./src/targets/index.ts"
   },
   "scripts": {
-    "dev": "vite",
-    "prebuild": "tsx ./scripts/gen-entry.ts",
-    "build": "run-p type-check \"build-only {@}\" --",
-    "preview": "vite preview",
-    "build-only": "vite build",
-    "type-check": "vue-tsc --build"
-  },
-  "dependencies": {
-    "@internationalized/date": "^3.12.2",
-    "@memohai/icon": "^0.21.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@tanstack/vue-table": "^8.21.3",
-    "@vee-validate/zod": "^4.15.1",
-    "@vueuse/core": "^14.1.0",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "lucide-vue-next": "^0.562.0",
-    "reka-ui": "^2.10.1",
-    "tailwind-merge": "^3.4.0",
-    "tailwindcss": "^4.3.3",
-    "tw-animate-css": "^1.4.0",
-    "vee-validate": "^4.15.1",
-    "vue-input-otp": "^0.3.2",
-    "zod": "3.25.76"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
   },
   "peerDependencies": {
-    "vue": "^3.5.26"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.88.0",
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@fontsource-variable/inter": "^5.2.8",
-    "@microsoft/api-extractor": "^7.55.2",
-    "@tsconfig/node24": "^24.0.3",
-    "@types/node": "^25.9.5",
-    "@vitejs/plugin-vue": "^6.0.8",
-    "@vue/language-core": "^3.2.1",
-    "@vue/tsconfig": "^0.9.1",
-    "misans-vf": "1.0.0",
-    "npm-run-all2": "^8.0.4",
-    "tsx": "^4.21.0",
-    "typescript": "~6.0.3",
-    "unplugin-dts": "1.0.0-beta.6",
-    "vite": "^8.1.5",
-    "vite-plugin-vue-devtools": "^8.2.1",
-    "vue-tsc": "^3.3.8"
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3"
   }
 }

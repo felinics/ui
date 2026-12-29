@@ -1,63 +1,68 @@
-# @felinic/ui
+# @memohai/ui
 
-A design system for AI agent management interfaces, shipped as a single
-distributable unit: the Vue 3 component library, the design-token scales,
-**and the AI agent skills that teach an agent to use them correctly**.
+This package provides React 19 components, layout shells, UI targets and
+Tailwind CSS v4 tokens for React 1.5 hosts.
 
-Host repos consume it as a **git submodule mounted at `packages/ui`** — not
-as an npm package — so Tailwind scans the sources directly and the pnpm
-workspace resolves it by path with zero build/publish step.
+## Migrating from Vue
 
-## What's inside
+`@memohai/ui` is **not a drop-in replacement** for `@felinic/ui`. Existing
+submodule pins still resolve to the same Vue code. Vue hosts should keep
+their current pin or select a commit from [legacy/vue](https://github.com/felinics/ui/tree/legacy/vue),
+which retains the Vue components, stylesheet, showcase and build tools.
+The Vue-specific examples and commands in `AGENTS.md`, `skills/` and
+`showcase/AGENTS.md` refer to that implementation.
 
-| Path | What it is |
-|---|---|
-| `src/` | Components + `style.css` (interaction contracts, radius/text/z/alpha token scales) |
-| `AGENTS.md` | The atom-level design-token and foundations contract. Read it before touching any component. |
-| `skills/ui-owners/` | Component and layout-primitive vocabulary skill (AI agent skill) |
-| `skills/ui-patterns/` | Cross-component interaction and page-pattern library (AI agent skill) |
-| `showcase/` | The module's own living reference — a custom spec-driven component showcase (`pnpm dev`) |
+To migrate, switch the host to React 19 and React DOM 19, adapt component
+imports and usage, and replace `@felinic/ui/style.css` with the token import
+and Tailwind source scan below.
 
-## Consuming as a submodule
+## Source and modifications
 
-```bash
-git submodule add https://github.com/felinics/ui packages/ui
+The public source for comparison is [Memoh #1868](https://github.com/felinics/Memoh/pull/1868),
+[`packages/ui` at `91bf1f0d7fd56780091a3d5cb5f4d45cb1ae0477`](https://github.com/felinics/Memoh/tree/91bf1f0d7fd56780091a3d5cb5f4d45cb1ae0477/packages/ui).
+
+**Modified 2026-12-29.** The React 1.5 upgrade separates the source import
+from the following changes to two package files:
+
+- `src/shells/PushDrawerShell.tsx` exposes the live resize state through
+  `PushDrawerResizingContext` and omits `aria-valuemax` for non-finite limits.
+- `src/tokens/tokens.css` removes the drawer border once the drawer has finished
+  closing so it takes up no space.
+
+The source repository's [LICENSE](LICENSE) is reproduced verbatim. Its
+[README](https://github.com/felinics/Memoh/blob/91bf1f0d7fd56780091a3d5cb5f4d45cb1ae0477/README.md)
+includes the following notice:
+
+**LICENSE**: AGPLv3
+
+Made with ❤️ by MemohAI Team,
+
+Copyright (C) 2026 MemohAI (memoh.ai). All rights reserved.
+
+## Consuming the sources
+
+Pin the selected React commit as a Git submodule at `packages/ui` in the host's
+pnpm workspace. Depend on `"@memohai/ui": "workspace:*"`. The package exports
+TypeScript source directly; there is no build or npm publication step.
+
+From `apps/web/src/styles.css`, import the tokens and include the source in
+Tailwind's scan:
+
+```css
+@import "tailwindcss";
+@import "@memohai/ui/tokens";
+@source "../../../packages/ui/src";
 ```
 
-The mount point **must** be `packages/ui`: all internal path references
-(in `AGENTS.md`, the skills, and the host-side contract guard) are written
-from the host repo root and assume this location. A host's `AGENTS.md` should
-direct Web/UI work to `packages/ui/AGENTS.md`; that contract routes agents to
-the adjacent skills without host-side copies, forwarders, or symlinks.
+`PushDrawerShell` defaults to a 640px maximum on the right. Hosts that set
+their own limit should use the same maximum when restoring saved widths and
+computing layout, then pass the available width via `maxWidth`. An unbounded
+maximum (`Number.POSITIVE_INFINITY`) is omitted from the ARIA range.
 
-Version pinning is the host's job: hosts pin a commit, bump via a one-line
-PR. Framework versions are the host's job too — this package declares
-`vue` as a peer dependency; the host lockfile decides the exact version.
+## Development
 
-## Developing
-
-```bash
-pnpm install
-pnpm type-check
-pnpm build
-pnpm dev        # the showcase: http://localhost:5173
-```
-
-`pnpm dev` serves the showcase (`showcase/` + root `index.html`) — a custom,
-spec-driven living reference: foundations (tokens) pages and one page per
-component with live controls and theme/scheme switching. Each component page
-is a single spec in `showcase/specs/`; see `showcase/AGENTS.md` for how to
-add one.
-
-Day-to-day development happens inside a host checkout (`packages/ui/` is a
-full git repo there — branch, commit, and push from within it), so changes
-are validated against a real consumer. Coupled changes land as two PRs:
-the ui PR merges first, then the host PR bumps the submodule pointer and
-adapts call sites.
-
-## Known gaps
-
-- **Contract guard runs host-side.** The host repo's
-  `scripts/check-ui-contract.mjs` enforces the token law over these sources;
-  PRs here are only guard-checked when a host bumps its pointer. Parameterizing
-  the guard and moving it into this repo's CI is a planned follow-up.
+Run `pnpm install --frozen-lockfile` and `pnpm typecheck` in a standalone
+checkout with pnpm 10 and Node.js 22. In a host workspace, install from the
+workspace root using its lockfile. Run `pnpm --filter @memohai/ui typecheck`
+and `pnpm --filter @memohai/ui lint` there; the host supplies ESLint and its
+architecture rules. Verify interactions in the host before updating its pin.
