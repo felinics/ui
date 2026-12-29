@@ -1345,6 +1345,9 @@
     border-left-width: 1px;
     border-left-style: solid;
   }
+  .ui-drawer-shell[data-open="false"]:not([data-animating]) {
+    border-width: 0;
+  }
   .ui-drawer-shell[data-open="true"] {
     width: var(--drawer-w);
     border-color: var(--line);
