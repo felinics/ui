@@ -40,12 +40,13 @@ export function useFieldSurface(
     'rounded-control text-ink outline-none placeholder:text-ink-3 max-md:text-[16px] max-md:leading-6',
     appearance === 'composer'
       ? composerSurfaceClass()
-      : 'border border-control-border bg-control hover:border-control-border-hover focus-within:border-control-border-focus',
+      // Tailwind orders hover after focus-within, so a focused field has to restate its state on hover.
+      : 'border border-control-border bg-control hover:border-control-border-hover focus-within:border-control-border-focus focus-within:hover:border-control-border-focus',
     'disabled:cursor-not-allowed disabled:opacity-50 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50',
     fieldSize[size],
     shape === 'auto' && appearance === 'control' && ['max-md:rounded-full', size === 'sm' ? 'max-md:px-3.5' : 'max-md:px-4'],
     shape === 'pill' && ['rounded-full', size === 'sm' ? 'px-3.5' : 'px-4'],
-    invalid && 'border-danger hover:border-danger focus-within:border-danger',
+    invalid && 'border-danger hover:border-danger focus-within:border-danger focus-within:hover:border-danger',
     appearance === 'control' && controlSurface,
   )
 }
@@ -53,7 +54,7 @@ export function useFieldSurface(
 export function useControlSurface(_hasHint: boolean, invalid: boolean) {
   const borderless = useContext(BorderlessFields)
   return borderless && cn(
-    'border-0 placeholder:text-ink-2 [&_input]:placeholder:text-ink-2 [&_[data-placeholder]]:text-ink-2 bg-hover-soft dark:bg-control hover:bg-hover dark:hover:bg-control-hover data-[popup-open]:bg-hover dark:data-[popup-open]:bg-control-hover focus-within:bg-press dark:focus-within:bg-press',
+    'border-0 placeholder:text-ink-2 [&_input]:placeholder:text-ink-2 [&_[data-placeholder]]:text-ink-2 bg-hover-soft dark:bg-control hover:bg-hover dark:hover:bg-control-hover data-[popup-open]:bg-hover dark:data-[popup-open]:bg-control-hover focus-within:bg-press focus-within:hover:bg-press dark:focus-within:bg-press dark:focus-within:hover:bg-press',
     invalid && 'ring-1 ring-danger',
   )
 }
